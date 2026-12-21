@@ -1,0 +1,72 @@
+#!/bin/bash
+
+# omarchy:summary=Apply the Minecraft theme
+# omarchy:args=[--branding]
+# omarchy:examples=omarchy theme minecraft | omarchy theme minecraft --branding
+
+set -euo pipefail
+
+apply_branding=false
+
+usage() {
+  cat <<'EOF'
+Usage: omarchy-theme-minecraft [--branding]
+
+Applies the Minecraft theme. When this checkout is not the installed Omarchy
+tree, the theme is copied into ~/.config/omarchy/themes/minecraft first.
+
+  --branding  Also write the Minecraft About and screensaver art
+  --help      Show this help
+EOF
+}
+
+while (( $# > 0 )); do
+  case "$1" in
+  --help)
+    usage
+    exit 0
+    ;;
+  --branding)
+    apply_branding=true
+    shift
+    ;;
+  *)
+    echo "Unknown option: $1" >&2
+    usage >&2
+    exit 1
+    ;;
+  esac
+done
+
+script_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+theme_src=""
+
+if [[ -d ${OMARCHY_PATH:-}/themes/minecraft ]]; then
+  theme_src="$OMARCHY_PATH/themes/minecraft"
+elif [[ -d $script_root/themes/minecraft ]]; then
+  theme_src="$script_root/themes/minecraft"
+fi
+
+if [[ -z $theme_src ]]; then
+  echo "Minecraft theme files were not found." >&2
+  exit 1
+fi
+
+# Stock Omarchy has no bundled minecraft theme, so stage this checkout's copy
+# as a user theme before applying it. Leave a theme the user already wrote.
+if [[ ! -d ${OMARCHY_PATH:-}/themes/minecraft && ! -d $HOME/.config/omarchy/themes/minecraft ]]; then
+  mkdir -p "$HOME/.config/omarchy/themes"
+  cp -a "$theme_src" "$HOME/.config/omarchy/themes/minecraft"
+fi
+
+omarchy-theme-set minecraft
+
+if [[ $apply_branding == "true" ]]; then
+  mkdir -p "$HOME/.config/omarchy/branding"
+  branding_root=$script_root
+  if [[ -f ${OMARCHY_PATH:-}/icon.txt ]]; then
+    branding_root=$OMARCHY_PATH
+  fi
+  cp "$branding_root/icon.txt" "$HOME/.config/omarchy/branding/about.txt"
+  cp "$branding_root/logo.txt" "$HOME/.config/omarchy/branding/screensaver.txt"
+fi

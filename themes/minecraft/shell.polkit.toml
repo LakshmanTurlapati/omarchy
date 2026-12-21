@@ -1,0 +1,11 @@
+background       = "#1a1c1a"
+background-alpha = 1.0
+text             = "#d8e0d0"
+text-error       = "#e0463a"
+border           = "#4aed54"
+border-error     = "#e0463a"
+border-alpha     = 1.0
+border-width     = 2
+scrim            = "#1a1c1a"
+scrim-alpha      = 0.5
+accent           = "#4aed54"

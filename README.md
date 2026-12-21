@@ -1,8 +1,49 @@
-# Omarchy
+# Omarchy Craft (`omarchy-minecraft`)
 
-Omarchy is a beautiful, fun & agentic Linux distribution by DHH.
+Omarchy Craft is a Minecraft-themed fork of [Omarchy](https://github.com/omacom/omarchy). It keeps Omarchy's architecture, commands, and desktop, and starts new users on an original Minecraft-inspired theme: creeper green on deepslate and obsidian, with diamond, gold, redstone, and oak accents.
 
-Read more at [omarchy.org](https://omarchy.org).
+Upstream Omarchy is a beautiful, fun & agentic Linux distribution by DHH. Read more at [omarchy.org](https://omarchy.org). This fork tracks the `quattro` branch and credits [`omacom/omarchy`](https://github.com/omacom/omarchy) as the source of the system.
+
+## Minecraft theme
+
+The bundled `minecraft` theme follows the same layout as the other themes in [`themes/`](themes/): a `colors.toml` palette, generated app configs, a Hyprland override for square corners and a thicker creeper-green border, shell section overrides for blocky borders, and original pixel wallpapers in `themes/minecraft/backgrounds/`.
+
+| Role | Color |
+|------|--------|
+| Accent / creeper green | `#4aed54` |
+| Grass | `#55aa33` |
+| Diamond | `#4aedd9` |
+| Gold | `#fcdb5c` |
+| Redstone | `#e0463a` |
+| Oak / dirt | `#c48a4a` |
+| Deepslate background | `#1a1c1a` |
+| Obsidian | `#0b0c0b` |
+
+New installs of this fork start on Minecraft. Hardware-specific themes still win when a machine matches one, the same way upstream Omarchy chooses a default.
+
+## Apply the theme
+
+On Omarchy Craft:
+
+```bash
+omarchy theme set minecraft
+# or
+omarchy theme minecraft
+omarchy theme minecraft --branding
+```
+
+On an existing Omarchy install, copy the theme from this repository and apply it:
+
+```bash
+git clone --branch quattro https://github.com/LakshmanTurlapati/omarchy.git
+mkdir -p ~/.config/omarchy/themes
+cp -a omarchy/themes/minecraft ~/.config/omarchy/themes/
+omarchy theme set minecraft
+```
+
+`--branding` writes this fork's About and screensaver art into `~/.config/omarchy/branding/`. Restore the previous art with `omarchy branding about reset` and `omarchy branding screensaver reset` after those commands are pointed at the art you want.
+
+Wallpapers live in the theme and cycle with `Super + Ctrl + W`, as with any Omarchy theme.
 
 ## The Omarchy Manual
 
@@ -86,4 +127,4 @@ The manual lives in [`manual/`](manual/), which is its authoritative source.
 
 ## License
 
-Omarchy is released under the [MIT License](https://opensource.org/licenses/MIT).
+Omarchy is released under the [MIT License](https://opensource.org/licenses/MIT). This fork keeps that license and the upstream copyright.
