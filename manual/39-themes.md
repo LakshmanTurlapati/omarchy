@@ -1,6 +1,6 @@
 # Themes
 
-A theme sets the colors and background of the whole system at once. Omarchy comes with twenty-three beautiful themes. You can select between them via _Appearance > Theme_ in the Omarchy menu (`Super + Space`) or hop directly to the theme selector using `Super + Ctrl + T`.
+A theme sets the colors and background of the whole system at once. Omarchy Craft comes with twenty-four beautiful themes and starts on Minecraft. You can select between them via _Appearance > Theme_ in the Omarchy menu (`Super + Space`) or hop directly to the theme selector using `Super + Ctrl + T`.
 
 Each theme styles the desktop, terminal, Neovim, Activity Monitor (btop), your browser (Chrome, Chromium, Edge or Brave), and the entire Omarchy shell: top bar, menu, notifications, volume and brightness popups, and the lock screen. For Obsidian, you must manually select the Omarchy theme via _Appearance > Themes_ inside the app.
 
@@ -35,6 +35,9 @@ The screen that asks for your drive password when the computer starts, and the l
 ![The drive password screen in three themes, each with the Omarchy logo and password field in that theme's colors](images/themes-login.webp)
 
 ### The themes
+
+ ![minecraft](../themes/minecraft/preview.png)
+_Minecraft_
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
